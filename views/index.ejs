@@ -21,7 +21,7 @@
                 </select>
             </div>
             <div class="form-group">
-                <label for="count">Number of Images</label>
+                <label for="count">Number of Containers</label>
                 <input type="number" class="form-control" id="count" name="count" required min="1">
             </div>
             <button type="submit" class="btn btn-success">Build</button>
@@ -65,6 +65,7 @@
                     <th>Image</th>
                     <th>Command</th>
                     <th>Status</th>
+                    <th>Ports</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -75,6 +76,11 @@
                         <td><%= container.Image %></td>
                         <td><%= container.Command %></td>
                         <td><%= container.Status %></td>
+                        <td>
+                            <% container.Ports.forEach(port => { %>
+                                <%= port.PrivatePort %>:<%= port.PublicPort %>
+                            <% }) %>
+                        </td>
                         <td>
                             <form action="/delete/<%= container.Id %>" method="POST" style="display: inline;">
                                 <button type="submit" class="btn btn-danger">Delete</button>
