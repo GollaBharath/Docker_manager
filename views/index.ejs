@@ -70,7 +70,7 @@
                 </tr>
             </thead>
             <tbody>
-                <% containers.forEach(container => { %>
+                <% containers.forEach(function(container, i) { %>
                     <tr>
                         <td><%= container.Id.substring(0, 12) %></td>
                         <td><%= container.Image %></td>
@@ -85,6 +85,13 @@
                             <form action="/delete/<%= container.Id %>" method="POST" style="display: inline;">
                                 <button type="submit" class="btn btn-danger">Delete</button>
                             </form>
+                            <% // compute 1-based index of this container among containers with same image %>
+                            <% const instanceIndex = containers.slice(0, i).filter(c => c.Image === container.Image).length + 1; %>
+                            <% if (container.hostPort) { %>
+                                <a href="http://localhost:<%= container.hostPort %>/" target="_blank" class="btn btn-info" style="margin-left:8px;">Open</a>
+                            <% } else { %>
+                                <a href="/<%= encodeURIComponent(container.Image) %>/<%= instanceIndex %>/" class="btn btn-info" style="margin-left:8px;">Open</a>
+                            <% } %>
                         </td>
                     </tr>
                 <% }) %>
