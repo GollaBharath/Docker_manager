@@ -18,6 +18,9 @@ RUN npm run build
 # Production stage
 FROM nginx:alpine
 
+# Ensure wget is available for the HEALTHCHECK (nginx:alpine doesn't include it by default)
+RUN apk add --no-cache wget
+
 # Copy built assets from builder
 COPY --from=builder /app/dist /usr/share/nginx/html
 
