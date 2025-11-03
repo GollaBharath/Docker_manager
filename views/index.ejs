@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dockerode Manager</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5">Dockerode Manager</h1>
+
+        <h2 class="mt-5">Build Image from Dockerfile</h2>
+        <form action="/build" method="POST">
+            <div class="form-group">
+                <label for="lab">Select Lab</label>
+                <select class="form-control" id="lab" name="path">
+                    <% labs.forEach(lab => { %>
+                        <option value="<%= `labs/${lab}` %>"><%= lab %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="count">Number of Images</label>
+                <input type="number" class="form-control" id="count" name="count" required min="1">
+            </div>
+            <button type="submit" class="btn btn-success">Build</button>
+        </form>
+
+        <h2 class="mt-5">Images</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Repo Tags</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% images.forEach(image => { %>
+                    <% if (image.RepoTags && image.RepoTags.length > 0) { %>
+                        <% image.RepoTags.forEach(tag => { %>
+                            <tr>
+                                <td><%= tag %></td>
+                                <td>
+                                    <form action="/deploy" method="POST" style="display: inline;">
+                                        <input type="hidden" name="image" value="<%= image.Id %>">
+                                        <button type="submit" class="btn btn-primary">Deploy</button>
+                                    </form>
+                                    <form action="/image/delete/<%= image.Id %>" method="POST" style="display: inline;">
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <h2 class="mt-5">Running Containers</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Command</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% containers.forEach(container => { %>
+                    <tr>
+                        <td><%= container.Id.substring(0, 12) %></td>
+                        <td><%= container.Image %></td>
+                        <td><%= container.Command %></td>
+                        <td><%= container.Status %></td>
+                        <td>
+                            <form action="/delete/<%= container.Id %>" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
